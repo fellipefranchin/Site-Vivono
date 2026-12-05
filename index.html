@@ -18,7 +18,7 @@
   try{if(localStorage.getItem('vivono_cookies')==='accepted')window.vivonoLoadPixel();}catch(e){}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8GDJFGRGD6"></script>
-<title>Vívono Pizzeria · Arte. Origine. Passione.</title>
+<title>Vívono Pizzeria · Pizzaria napolitana em Mafra</title>
 <meta name="description" content="Pizza napolitana contemporânea, de longa fermentação e forno a lenha, em Mafra. Arte. Origine. Passione. Reservas e encomendas online.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#54272E">
@@ -91,6 +91,8 @@ header.scrolled .burger span,header.lighttop .burger span{background:var(--rosso
 /* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background:linear-gradient(180deg,rgba(58,26,31,.78) 0%,rgba(84,39,46,.62) 38%,rgba(58,26,31,.74) 70%,rgba(31,49,37,.8) 100%),url('assets/img/hero-forno-lenha.jpg') center 38%/cover;color:var(--crema);padding:130px 28px 90px}
 .hero-h1{margin:0}
+.hero-h1-txt{display:block;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:var(--crema);opacity:.82;margin:-18px 0 26px}
+@media(max-width:760px){.hero-h1-txt{font-size:11px;letter-spacing:.16em;margin:-12px 0 22px}}
 .hero-logo{max-width:340px;margin:0 auto 30px;filter:drop-shadow(0 6px 28px rgba(0,0,0,.45))}
 .hero p.lead{font-size:clamp(15px,2vw,18px);max-width:560px;margin:0 auto 14px;font-weight:300}
 .hero .fire-note{font-size:13.5px;color:var(--gold);letter-spacing:.05em;margin-bottom:34px;font-style:italic}
@@ -195,7 +197,7 @@ section{padding:100px 0}
 .beb-note{max-width:620px;margin:0 auto;text-align:center;color:#5c4f48;font-weight:300;font-size:15.5px;line-height:1.75;font-style:italic}
 /* HISTORIA page */
 .hist-hero{background:var(--rosso);color:var(--crema);padding:170px 0 90px;text-align:center}
-.hist-hero h1{font-size:clamp(42px,7vw,76px);color:var(--crema);margin-bottom:16px}
+.hist-hero .ph-title{font-size:clamp(42px,7vw,76px);color:var(--crema);margin-bottom:16px}
 .hist-hero .tag{font-style:italic;letter-spacing:.3em;text-transform:uppercase;font-size:14px;color:var(--gold)}
 .hist-body{background:var(--crema-light);padding:90px 0}
 .hist-col{max-width:760px;margin:0 auto}
@@ -339,7 +341,7 @@ section{padding:100px 0}
 @media(min-width:600px){.cookie-banner{flex-direction:row;align-items:center;justify-content:space-between}}
 /* RESERVAS */
 .res-hero{background:linear-gradient(rgba(28,20,16,.62),rgba(28,20,16,.72)),url('assets/img/galeria-5-casa-mafra.jpg') center 58%/cover;color:var(--crema);padding:160px 0 90px;text-align:center}
-.res-hero h1{font-size:clamp(40px,6vw,68px);color:var(--crema);margin-bottom:16px}
+.res-hero .ph-title{font-size:clamp(40px,6vw,68px);color:var(--crema);margin-bottom:16px}
 .res-hero p{font-weight:300;max-width:520px;margin:0 auto 32px;opacity:.92}
 .contacto{background:var(--crema-light)}
 .cont-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:stretch}
@@ -466,7 +468,7 @@ footer .wrap{position:relative;z-index:1}
 <div class="page active" id="page-home">
 <section class="hero">
 <div>
-<h1 class="hero-h1"><img src="assets/img/logo-vivono-hero.png" class="hero-logo" alt="Vívono Pizzeria · Arte Origine Passione"></h1>
+<h1 class="hero-h1"><img src="assets/img/logo-vivono-hero.png" class="hero-logo" alt="Vívono Pizzeria · Arte Origine Passione"><span class="hero-h1-txt" data-i18n="hero.h1">Pizzaria napolitana em Mafra</span></h1>
 <p class="lead" data-i18n="hero.lead">Pizza napolitana contemporânea. Massa de longa fermentação, forno a lenha, ingredientes selecionados. Em Mafra, onde o tempo passa diferente.</p>
 <p class="fire-note" data-i18n="hero.firenote">Napolitana contemporânea · Forno a lenha tradicional</p>
 <div class="hero-cta"><a href="https://app.dextdigital.com.br/r/vivono" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero.cta.reservar">Reservar a Vossa Noite</a><a data-go="menu" class="btn btn-ghost" data-i18n="hero.cta.menu">Ver Ementa</a></div>
@@ -510,7 +512,7 @@ footer .wrap{position:relative;z-index:1}
 </div>
 <!-- ===== HISTORIA ===== -->
 <div class="page" id="page-historia">
-<section class="hist-hero"><div class="wrap"><h1 data-i18n="hist.h1">A Nossa História</h1><div class="tag">Arte · Origine · Passione</div></div></section>
+<section class="hist-hero"><div class="wrap"><h2 class="ph-title" data-i18n="hist.h1">A Nossa História</h2><div class="tag">Arte · Origine · Passione</div></div></section>
 <section class="hist-body"><img class="hist-wm" src="assets/img/pizzaiolo-rosso.png" alt="" aria-hidden="true" loading="lazy"><div class="wrap"><div class="hist-col">
 <p data-i18n="hist.intro">A Pizzeria Vívono nasceu da união entre tradição, excelência e um respeito profundo pelos ritmos naturais que a verdadeira qualidade exige, virtudes quase esquecidas no tempo em que vivemos. A fusão de duas trajetórias que se complementam.</p>
 <div class="big" data-i18n="hist.big1">Arte, origem e paixão, transformadas em propósito.</div>
@@ -601,7 +603,7 @@ footer .wrap{position:relative;z-index:1}
 </div>
 <!-- ===== RESERVAS ===== -->
 <div class="page" id="page-reservas">
-<section class="res-hero"><div class="wrap"><h1 data-i18n="res.h1">Reserve a Vossa Noite</h1><p data-i18n="res.sub">Estamos no centro de Mafra, com fácil acesso e estacionamento na zona. Será um prazer recebê-los.</p><a class="btn btn-primary" id="heroReservar" data-i18n="res.book">Reservar</a></div></section>
+<section class="res-hero"><div class="wrap"><h2 class="ph-title" data-i18n="res.h1">Reserve a Vossa Noite</h2><p data-i18n="res.sub">Estamos no centro de Mafra, com fácil acesso e estacionamento na zona. Será um prazer recebê-los.</p><a class="btn btn-primary" id="heroReservar" data-i18n="res.book">Reservar</a></div></section>
 <section class="res-widget"><div class="wrap">
 <div class="reveal"><h2 class="sr-so" data-i18n="res.widget.h">Reserva online</h2><div class="eyebrow" data-i18n="res.eyebrow">Reserva Online</div></div>
 <div class="res-widget-card reveal"><div id="dext-reservas"></div></div>
@@ -1120,7 +1122,7 @@ initReveal();
     'hero.cta.menu':'View Menu','hero.descer':'Scroll',
     'alma.eyebrow':'The House','alma.text':'Long-fermentation dough, wood-fired oven and selected ingredients. Respect for time, in every detail of the house.',
     'alma.three.1':'in the craft','alma.three.2':'in tradition',
-    'alma.three.3':'in every detail','hist.h1':'Our Story',
+    'alma.three.3':'in every detail','hero.h1':'Neapolitan pizzeria in Mafra','hist.h1':'Our Story',
     'hist.intro':'Pizzeria Vívono was born from the union of tradition, excellence and a deep respect for the natural rhythms that true quality demands, virtues almost forgotten in the times we live in. The fusion of two paths that complement each other.','hist.big1':'Art, origin and passion, turned into purpose.',
     'hist.fabio.h2':'Fabio Soares, art as craft','hist.fabio.p':'A Brazilian from Rio Grande do Norte, Fabio Soares built his career in the kitchens he passed through: Minas Gerais, Curitiba, Santa Catarina, always beside the fire, always honing his craft. Driven by the will to learn, more than once he gave up more comfortable, better-paid positions to be where there was something new to master. In 2016, he set off for the land of pizza, in search of what books cannot teach, the living essence of Italian cuisine. He learned from masters, cooked with soul and brought back more than technique: he brought respect. For time, for fire, for the truth of every ingredient. He is the technical heart of the house, the pizzaiolo who tends the long-fermentation dough day after day.',
     'hist.fellipe.h2':'Fellipe Franchin, origin as purpose','hist.fellipe.p':'Born in the countryside of São Paulo, into a family of Italian roots, Fellipe Franchin grew up with the smell of dough in the air. Alongside his grandparents and inspired by his uncle, he understood early on that cooking is more than preparing food, it is a gesture of love, time and intention. He lived, worked and trained in gastronomy in João Pessoa, Paraíba. Later he moved to Curitiba, where he worked in fine dining, at the same restaurant as Fabio, a meeting that would give rise to Vívono. Life also took him through Italy and Ireland, experiences that broadened his view of culture, hospitality and business. Today, Fellipe brings that affection to building the brand, uniting artisanal excellence with an eye that organises, connects and gives clarity to the experience.',

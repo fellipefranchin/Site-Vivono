@@ -90,6 +90,16 @@ header.scrolled .burger span,header.lighttop .burger span{background:var(--rosso
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background:linear-gradient(180deg,rgba(58,26,31,.78) 0%,rgba(84,39,46,.62) 38%,rgba(58,26,31,.74) 70%,rgba(31,49,37,.8) 100%),url('assets/img/hero-forno-lenha.jpg') center 38%/cover;color:var(--crema);padding:130px 28px 90px}
+/* A foto do forno, a mesma, em video: so o fogo se mexe. Entra por cima da
+   imagem de fundo do .hero e o veu so aparece com ela, para a pagina ficar
+   igual a hoje quando o video nao entra. */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:0;opacity:0;transition:opacity 1.4s ease}
+.hero-video.pronto{opacity:1}
+.hero .hero-veu{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:linear-gradient(180deg,rgba(58,26,31,.78) 0%,rgba(84,39,46,.62) 38%,rgba(58,26,31,.74) 70%,rgba(31,49,37,.8) 100%)}
+.hero.com-video .hero-veu{opacity:1}
+/* o .hero>div abaixo tambem apanharia o veu, por isso o veu leva seletor mais forte */
+.hero>div,.hero .scroll-cue{position:relative;z-index:2}
+.hero .scroll-cue{position:absolute}
 .hero-h1{margin:0}
 .hero-h1-txt{display:block;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:var(--crema);opacity:.82;margin:-18px 0 26px}
 @media(max-width:760px){.hero-h1-txt{font-size:11px;letter-spacing:.16em;margin:-12px 0 22px}}
@@ -467,6 +477,8 @@ footer .wrap{position:relative;z-index:1}
 <!-- ===== HOME ===== -->
 <div class="page active" id="page-home">
 <section class="hero">
+<video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-forno-lenha.jpg" aria-hidden="true" tabindex="-1"></video>
+<div class="hero-veu" aria-hidden="true"></div>
 <div>
 <h1 class="hero-h1"><img src="assets/img/logo-vivono-hero.png" class="hero-logo" alt="Vívono Pizzeria · Arte Origine Passione"><span class="hero-h1-txt" data-i18n="hero.h1">Pizzaria napolitana em Mafra</span></h1>
 <p class="lead" data-i18n="hero.lead">Pizza napolitana contemporânea. Massa de longa fermentação, forno a lenha, ingredientes selecionados. Em Mafra, onde o tempo passa diferente.</p>
@@ -1349,6 +1361,27 @@ initReveal();
     var d=e.data; if(!d||d.dext!=='reserva')return;
     ev('reserva_confirmada','Schedule',{pessoas:d.pessoas||undefined});
   },false);
+})();
+</script>
+<script>
+/* O forno em video entra so quando nao atrapalha: ecra grande, ligacao boa,
+   e ninguem a pedir menos movimento. Em tudo o resto fica a foto, como hoje. */
+(function(){
+ var v=document.querySelector(".hero-video"),h=document.querySelector(".hero");
+ if(!v||!h)return;
+ if(window.innerWidth<900)return;
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var c=navigator.connection;
+ if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
+ function entra(){
+  v.classList.add("pronto");h.classList.add("com-video");
+ }
+ v.addEventListener("playing",entra,{once:true});
+ [["assets/video/forno-vivo.mp4","video/mp4"]]
+  .forEach(function(f){var o=document.createElement("source");o.src=f[0];o.type=f[1];v.appendChild(o);});
+ v.load();
+ var t=v.play();
+ if(t&&t.catch)t.catch(function(){});
 })();
 </script>
 </body></html>

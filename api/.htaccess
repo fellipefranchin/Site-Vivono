@@ -2,7 +2,7 @@
 Options -Indexes
 
 # Bloquear acesso direto aos ficheiros de cache e config
-<FilesMatch "\.(json)$">
+<FilesMatch "\.(json|txt)$">
   Require all denied
 </FilesMatch>
 <Files "config.php">

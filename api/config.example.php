@@ -24,3 +24,12 @@ $MAX_REVIEWS = 6;
 
 // 4) Horas em cache antes de consultar a Featurable de novo (mantém rápido):
 $CACHE_HOURS = 12;
+
+// 5) Chave da Google Places API (New). Vazio = o site usa a Featurable, como antes.
+//    Criada na Google Cloud Console, restrita por IP ao servidor da Hostinger.
+$GOOGLE_API_KEY = '';
+
+// 6) Place ID da ficha, opcional. Vazio = o site descobre sozinho na primeira
+//    consulta, pela morada abaixo, e guarda em api/cache-place-id.txt.
+$GOOGLE_PLACE_ID = '';
+$GOOGLE_PLACE_QUERY = 'Vívono Pizzeria, R. José Silvestre 12, 2640-497 Mafra, Portugal';

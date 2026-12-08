@@ -520,7 +520,7 @@ footer .wrap{position:relative;z-index:1}
 <section class="aval"><div class="wrap">
 <div class="reveal"><div class="eyebrow" data-i18n="rev.eyebrow">O Que Dizem</div><h2 class="sec-title" data-i18n="rev.title">Avaliações</h2></div>
 <div class="aval-score reveal" id="avalScore"><div class="big" id="avalBig">4,9</div><div class="gs" id="avalStars">★★★★★</div><div class="ct" id="avalCount">151 avaliações no Google</div></div>
-<div class="rev-grid" id="revGrid"><div class="review reveal"><div class="stars">★★★★★</div><p>"Excelente, a massa da pizza é sensacional, tendo um sabor e maciez incrível."</p><div class="rev-meta"><span class="name">Paulo Henrique</span><span class="src">Google</span></div></div><div class="review reveal"><div class="stars">★★★★★</div><p>"Pizzas fantásticas e o serviço é excelente. Melhor pizzaria em Mafra."</p><div class="rev-meta"><span class="name">Luis Querido</span><span class="src">Google</span></div></div><div class="review reveal"><div class="stars">★★★★★</div><p>"Pizza incrível, lugar acolhedor e atendimento impecável!"</p><div class="rev-meta"><span class="name">Amanda Bragatti</span><span class="src">Google</span></div></div></div><div style="text-align:center;margin-top:40px" class="reveal"><a href="https://www.google.com/search?q=V%C3%ADvono+Pizzeria+Mafra" target="_blank" rel="noopener" class="btn btn-oliva" id="avalAll" data-i18n="rev.all">Ver todas no Google</a></div></div></section>
+<div class="rev-grid" id="revGrid"><div class="review reveal"><div class="stars">★★★★★</div><p>"É sempre maravilhoso vir cá jantar. A comida é deliciosa, o atendimento 5*. Recomendamos muito."</p><div class="rev-meta"><span class="name">Idalina Pedro</span><span class="src">Google</span></div></div><div class="review reveal"><div class="stars">★★★★★</div><p>"Uma pizza maravilhosa, daquelas que valem a pena cada pedacinho! Já é a segunda vez que venho com a minha família."</p><div class="rev-meta"><span class="name">Alandrea Caroline</span><span class="src">Google</span></div></div><div class="review reveal"><div class="stars">★★★★★</div><p>"Melhor pizza de Mafra!"</p><div class="rev-meta"><span class="name">Felipe Lima</span><span class="src">Google</span></div></div></div><div style="text-align:center;margin-top:40px" class="reveal"><a href="https://www.google.com/search?q=V%C3%ADvono+Pizzeria+Mafra" target="_blank" rel="noopener" class="btn btn-oliva" id="avalAll" data-i18n="rev.all">Ver todas no Google</a></div></div></section>
 </div>
 <!-- ===== HISTORIA ===== -->
 <div class="page" id="page-historia">
@@ -1092,6 +1092,14 @@ initReveal();
       var st=document.getElementById('avalStars');if(st)st.textContent=stars(d.rating);}
     if(d.total){var c=document.getElementById('avalCount');if(c)c.textContent=d.total+(lang==='en'?' reviews on Google':' avaliações no Google');}
     if(d.googleUrl){var a=document.getElementById('avalAll');if(a)a.href=d.googleUrl;}
+    /* A nota e o total vêm sempre da fonte, que está certa. A LISTA só entra se
+       for recente: quando a sincronização encalha, depoimentos de meses atrás
+       envelhecem a página, e é melhor ficarem os escolhidos que estão no HTML.
+       Se a fonte voltar a trazer avaliações novas, isto volta a ligar sozinho. */
+    var maisNova=0;
+    d.reviews.forEach(function(rv){var t=Date.parse(rv.time);if(t&&t>maisNova)maisNova=t;});
+    var diasDesde=maisNova?Math.floor((Date.now()-maisNova)/86400000):9999;
+    if(diasDesde>100)return true;
     grid.innerHTML=d.reviews.slice(0,6).map(function(rv){
       var txt=(rv.text||'').trim();if(txt.length>230)txt=txt.slice(0,227).trim()+'…';
       var when=relTime(rv.time,lang)||rv.when||'';

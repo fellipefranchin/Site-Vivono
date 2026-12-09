@@ -33,3 +33,7 @@ $GOOGLE_API_KEY = '';
 //    consulta, pela morada abaixo, e guarda em api/cache-place-id.txt.
 $GOOGLE_PLACE_ID = '';
 $GOOGLE_PLACE_QUERY = 'Vívono Pizzeria, R. José Silvestre 12, 2640-497 Mafra, Portugal';
+
+// 7) Teto de consultas ao Google por mes. O plano gratuito da Google sao 1000;
+//    acima disso custa 25 USD por mil. Com 12h de cache gastamos ~60. Trava aqui.
+$GOOGLE_TETO_MES = 800;

@@ -29,6 +29,12 @@ $MAX_REVIEWS          = isset($MAX_REVIEWS)          ? (int)$MAX_REVIEWS        
 $CACHE_HOURS          = isset($CACHE_HOURS)          ? (float)$CACHE_HOURS                 : 12;
 
 $CACHE_FILE    = __DIR__ . '/cache-reviews-v2.json';
+$CONTA_FILE    = __DIR__ . '/cache-contador-google.json';
+/* Travão de custo. O Google dá 1000 consultas gratuitas por mês neste SKU e
+   cobra 25 USD por mil acima disso. Com 12 horas de cache gastamos cerca de
+   60 por mês, mas se a cache deixasse de gravar cada visita ao site viraria
+   uma consulta, e a conta disparava. Daí este tecto. */
+$GOOGLE_TETO_MES = isset($GOOGLE_TETO_MES) ? (int)$GOOGLE_TETO_MES : 800;
 $PLACE_ID_FILE = __DIR__ . '/cache-place-id.txt';
 
 function out($arr){ echo json_encode($arr, JSON_UNESCAPED_UNICODE); exit; }
@@ -167,6 +173,16 @@ function featurable_reviews($widget_id, $min_rating, $max_reviews){
     ];
 }
 
+/* Quantas consultas ao Google este mês. Devolve false se já não se pode gastar. */
+function google_pode_gastar($ficheiro, $teto){
+    $mes = gmdate('Y-m');
+    $d = read_json($ficheiro);
+    if (!is_array($d) || ($d['mes'] ?? '') !== $mes) $d = ['mes' => $mes, 'n' => 0];
+    if ($d['n'] >= $teto) return false;
+    $d['n']++;
+    return @file_put_contents($ficheiro, json_encode($d)) !== false;
+}
+
 /* ---------- Execução ---------- */
 
 $cache = read_json($CACHE_FILE);
@@ -178,7 +194,11 @@ if ($cache && isset($cache['fetched_at']) && (time() - $cache['fetched_at'] < $C
 
 $data = null;
 
-if ($GOOGLE_API_KEY !== '') {
+/* Só se fala com o Google quando a cache pode mesmo ser gravada. Sem isso,
+   a consulta repetir-se-ia a cada visita e a conta subiria sem ninguém ver. */
+$cache_grava = (is_file($CACHE_FILE) && is_writable($CACHE_FILE)) || (!is_file($CACHE_FILE) && is_writable(__DIR__));
+
+if ($GOOGLE_API_KEY !== '' && $cache_grava && google_pode_gastar($CONTA_FILE, $GOOGLE_TETO_MES)) {
     $pid  = google_place_id($GOOGLE_API_KEY, $GOOGLE_PLACE_ID, $GOOGLE_PLACE_QUERY, $PLACE_ID_FILE);
     $data = google_reviews($GOOGLE_API_KEY, $pid, $MIN_RATING, $MAX_REVIEWS);
 }
